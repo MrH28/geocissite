@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site GeoCiS: acompanhamento do projeto</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f5f5f4; --rule: #e2e2e0;
+    --text: #191919; --text-2: #5f5f5f;
+    --fill: #257de0; --track: #cce3fd;
+    --ok: #006c10; --late: #b42324; --now: #1757ac;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #222221; --rule: #383838;
+      --text: #efefef; --text-2: #a3a3a3;
+      --fill: #338ced; --track: #1c3554;
+      --ok: #3fc456; --late: #f07474; --now: #84b9f3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.75rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .lede { color: var(--text-2); margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+           gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 28px; }
+  .stat { background: var(--surface); padding: 16px 18px; }
+  .stat .v { font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat .l { color: var(--text-2); font-size: 0.875rem; }
+  .stat.late .v { color: var(--late); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  thead th { color: var(--text-2); font-weight: 500; font-size: 0.8125rem; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dates { color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.bar { width: 42%; }
+  .track { height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
+  .fill { height: 100%; background: var(--fill); border-radius: 5px; min-width: 0; }
+  tr.now th, tr.now td { background: var(--surface-2); }
+  tr[title]:hover td, tr[title]:hover th { background: var(--surface-2); }
+  .badge { font-size: 0.8125rem; white-space: nowrap; font-weight: 500; }
+  .badge.late { color: var(--late); } .badge.ok { color: var(--ok); } .badge.now { color: var(--now); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .dates { display: none; } td.bar { width: 38%; } }
+  ul.tasks { list-style: none; margin: 0; padding: 0; }
+  ul.tasks li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .due { color: var(--late); font-variant-numeric: tabular-nums; margin-right: 6px; font-weight: 500; }
+  .area { display: block; color: var(--text-2); font-size: 0.8125rem; }
+  td code { overflow-wrap: anywhere; }
+  code { font-size: 0.85em; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; }
+  .note { color: var(--text-2); }
+  footer { margin-top: 56px; color: var(--text-2); font-size: 0.8125rem; border-top: 1px solid var(--rule); padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Site GeoCiS: acompanhamento do projeto</h1>
+  <p class="lede">Cronograma de 09/12/2026 a 11/02/2027 &middot; situação em 17/12/2026</p>
+
+  <section class="stats" aria-label="Resumo">
+    <div class="stat"><div class="v">0%</div><div class="l">0 de 43 atividades concluídas</div></div>
+    <div class="stat late"><div class="v">6</div><div class="l">atividades com prazo vencido</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">semana atual (de 10)</div></div>
+    <div class="stat"><div class="v">56</div><div class="l">dias até o lançamento</div></div>
+  </section>
+
+  <h2>Progresso por semana</h2>
+  <table>
+    <thead><tr><th>Semana</th><th class="dates">Período</th><th>Progresso</th><th class="num">Feitas</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr class="late" title="Semana 1: 0 de 6 concluídas (0%)">
+        <th scope="row">S01</th>
+        <td class="dates">09/12 a 15/12/2026</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 1: 0 de 6 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/6</td>
+        <td><span class="badge late">&#9888; Atrasada</span></td>
+      </tr>
+      <tr class="now" title="Semana 2: 0 de 4 concluídas (0%)">
+        <th scope="row">S02</th>
+        <td class="dates">16/12 a 20/12/2026</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 2: 0 de 4 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/4</td>
+        <td><span class="badge now">Semana atual</span></td>
+      </tr>
+      <tr class="" title="Semana 3: 0 de 3 concluídas (0%)">
+        <th scope="row">S03</th>
+        <td class="dates">21/12 a 27/12/2026</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 3: 0 de 3 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/3</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 4: 0 de 3 concluídas (0%)">
+        <th scope="row">S04</th>
+        <td class="dates">28/12 a 03/01/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 4: 0 de 3 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/3</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 5: 0 de 2 concluídas (0%)">
+        <th scope="row">S05</th>
+        <td class="dates">04/01 a 10/01/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 5: 0 de 2 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/2</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 6: 0 de 5 concluídas (0%)">
+        <th scope="row">S06</th>
+        <td class="dates">11/01 a 17/01/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 6: 0 de 5 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/5</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 7: 0 de 5 concluídas (0%)">
+        <th scope="row">S07</th>
+        <td class="dates">18/01 a 24/01/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 7: 0 de 5 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/5</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 8: 0 de 3 concluídas (0%)">
+        <th scope="row">S08</th>
+        <td class="dates">25/01 a 31/01/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 8: 0 de 3 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/3</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 9: 0 de 8 concluídas (0%)">
+        <th scope="row">S09</th>
+        <td class="dates">01/02 a 07/02/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 9: 0 de 8 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/8</td>
+        <td></td>
+      </tr>
+      <tr class="" title="Semana 10: 0 de 4 concluídas (0%)">
+        <th scope="row">S10</th>
+        <td class="dates">08/02 a 11/02/2027</td>
+        <td class="bar"><div class="track" role="img" aria-label="Semana 10: 0 de 4 concluídas (0%)"><div class="fill" style="width:0.0%"></div></div></td>
+        <td class="num">0/4</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <section>
+      <h2>Atrasadas (6)</h2>
+      <ul class="tasks"><li><span class="due">15/12/2026</span> Testar o site em celular <span class="area">Testes</span></li><li><span class="due">15/12/2026</span> Testar o site em tablet <span class="area">Testes</span></li><li><span class="due">15/12/2026</span> Testar em três navegadores <span class="area">Testes</span></li><li><span class="due">15/12/2026</span> Testar navegação exclusivamente pelo teclado <span class="area">Acessibilidade</span></li><li><span class="due">15/12/2026</span> Solicitar à SIESALQ resposta sobre cookies e revisão da política <span class="area">Pendência externa</span></li><li><span class="due">15/12/2026</span> Solicitar ao Prof. Raul decisão sobre o escopo da versão em inglês <span class="area">Pendência externa</span></li></ul>
+    </section>
+    <section>
+      <h2>Semana atual (S02)</h2>
+      <ul class="tasks"><li>Solicitar tema de pesquisa e ORCID dos 23 integrantes <span class="area">Equipe</span></li><li>Solicitar endereços de GOSSATS, WorldSpecS e CaBral <span class="area">Links</span></li><li>Solicitar endereços dos oito serviços do Laboratório <span class="area">Links</span></li><li>Preparar rascunho do plano de divulgação <span class="area">Comunicação</span></li></ul>
+    </section>
+  </div>
+
+  <h2>Atividades por área</h2>
+  <table>
+    <thead><tr><th>Área</th><th class="num">Concluídas</th><th class="num">Total</th></tr></thead>
+    <tbody><tr><td>Conteúdo</td><td class="num">0</td><td class="num">8</td></tr><tr><td>Pendência externa</td><td class="num">0</td><td class="num">4</td></tr><tr><td>Equipe</td><td class="num">0</td><td class="num">4</td></tr><tr><td>Blog</td><td class="num">0</td><td class="num">4</td></tr><tr><td>Testes</td><td class="num">0</td><td class="num">3</td></tr><tr><td>Links</td><td class="num">0</td><td class="num">3</td></tr><tr><td>Direitos de imagem</td><td class="num">0</td><td class="num">2</td></tr><tr><td>Site</td><td class="num">0</td><td class="num">2</td></tr><tr><td>Navegação</td><td class="num">0</td><td class="num">2</td></tr><tr><td>Migração</td><td class="num">0</td><td class="num">2</td></tr><tr><td>Acessibilidade</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Comunicação</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Aprovação</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Plataformas e Dados</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Identidade visual</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Projetos</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Lançamento</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Relatório</td><td class="num">0</td><td class="num">1</td></tr><tr><td>Manutenção</td><td class="num">0</td><td class="num">1</td></tr></tbody>
+  </table>
+
+  <h2>Controle de qualidade do site (módulo 03)</h2>
+  <p>Testes unitários: <strong>4 de 4</strong> passaram.</p>
+  <table>
+    <thead><tr><th>Teste</th><th>Resultado</th><th class="num">Tempo (s)</th></tr></thead>
+    <tbody><tr><td><code>test_normalize_base_url_adds_https_and_slash</code></td><td><span class='badge ok'>&#10003; passou</span></td><td class="num">0.001</td></tr><tr><td><code>test_normalize_base_url_rejects_invalid</code></td><td><span class='badge ok'>&#10003; passou</span></td><td class="num">0.000</td></tr><tr><td><code>test_is_internal_uses_hostname</code></td><td><span class='badge ok'>&#10003; passou</span></td><td class="num">0.000</td></tr><tr><td><code>test_extract_page_links_resolves_relative_and_ignores_mailto</code></td><td><span class='badge ok'>&#10003; passou</span></td><td class="num">0.001</td></tr></tbody>
+  </table>
+  <h3 style="font-size:1rem;margin:28px 0 8px">Verificações no site publicado</h3>
+  <p class="note">As verificações de rede (WordPress, sitemap, links) ainda não foram executadas.
+        Rode <code>python -m geocis_qa.cli --url URL_DO_SITE links</code> em <code>geocis_modulo03</code>
+        e gere esta página de novo; os CSVs de <code>relatorios/</code> aparecem aqui.</p>
+
+  <footer>
+    Gerado em 17/12/2026 11:41 (horário de Brasília) por <code>build_site.py</code>
+    a partir de <code>geocis_projeto.json</code> e de <code>geocis_modulo03</code>.
+    Para atualizar: <code>python geocis_tracker.py atualizar ID --status Concluída</code> e depois <code>python build_site.py</code>.
+  </footer>
+</main>
+</body>
+</html>
