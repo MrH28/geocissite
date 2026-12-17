@@ -1,0 +1,9 @@
+# Ambiente virtual
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Dados de estado e saidas geradas
+geocis_projeto.json
+atividades_geocis.csv
+geocis_modulo03/relatorios/
