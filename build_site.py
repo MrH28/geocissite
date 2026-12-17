@@ -15,6 +15,7 @@ import csv
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,21 @@ ROOT = Path(__file__).resolve().parent
 QA_DIR = ROOT / "geocis_modulo03"
 OUT = ROOT / "site" / "index.html"
 DONE = "Concluída"
+
+# A página é pública (GitHub Pages): nomes de pessoas viram funções.
+# O tracker mantém os nomes reais; a troca acontece só na geração da página.
+PUBLIC_NAMES = [
+    ("ao Prof. Raul", "à coordenação"),
+    ("com o Prof. Demattê", "com a coordenação"),
+    ("links do Saturin", "links da equipe"),
+]
+NAME_PATTERN = re.compile(r"\b(?:Prof(?:a|essora|essor)?\.?)\s+[A-ZÀ-Ú][\wÀ-ú]+")
+
+
+def anonymize(text: str) -> str:
+    for old, new in PUBLIC_NAMES:
+        text = text.replace(old, new)
+    return NAME_PATTERN.sub("coordenação", text)  # rede de segurança para nomes novos
 
 
 def esc(s) -> str:
@@ -43,7 +59,10 @@ def load_tasks() -> list[dict]:
     if not db.exists():
         subprocess.run([sys.executable, str(ROOT / "geocis_tracker.py"), "listar"],
                        cwd=ROOT, capture_output=True, check=True)
-    return json.loads(db.read_text(encoding="utf-8"))
+    tasks = json.loads(db.read_text(encoding="utf-8"))
+    for t in tasks:
+        t["atividade"] = anonymize(t["atividade"])
+    return tasks
 
 
 def run_unit_tests() -> dict:
